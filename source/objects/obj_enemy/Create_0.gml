@@ -287,6 +287,6 @@ directionToMove = sign(WIDTH/2 - x);
 step = function(){}
 
 onLoad = function(){}
-onHit = function(){}
+onHit = function(_bullet){}
 onDeath = function(){}
 
