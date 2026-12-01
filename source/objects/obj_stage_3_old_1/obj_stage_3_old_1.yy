@@ -1,15 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"obj_stage_3_old",
+  "%Name":"obj_stage_3_old_1",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_stage_3_old",
+  "name":"obj_stage_3_old_1",
   "overriddenProperties":[],
   "parent":{
     "name":"stages",
-    "path":"folders/objects/stages.yy",
+    "path":"folders/stages.yy",
   },
   "parentObjectId":{
     "name":"obj_stage",

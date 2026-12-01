@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"stages",
-    "path":"folders/objects/stages.yy",
+    "path":"folders/stages.yy",
   },
   "parentObjectId":{
     "name":"obj_stage",

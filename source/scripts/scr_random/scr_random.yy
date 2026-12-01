@@ -6,7 +6,7 @@
   "name":"scr_random",
   "parent":{
     "name":"stages",
-    "path":"folders/objects/stages.yy",
+    "path":"folders/stages.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

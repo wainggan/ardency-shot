@@ -175,7 +175,7 @@ enemies = {
 			14,
 			function(){
 				bullet_group_start(x, y);
-					bullet_preset_poly(x, y, 4, 3, 2, function(_x, _y, _dir){
+					bullet_preset_poly(x, y, 4, 3, 2, 0, function(_x, _y, _dir){
 						with bullet_shoot(_x, _y) {
 							glow = cb_pink
 							sprite_index = spr_bullet_small
@@ -691,12 +691,12 @@ enemies = {
 	}
 }
 
-stageIndex = 18
+// stageIndex = 19
 
 stage = [
 	function(){
 		//game_background(0, 4);
-		audio_play_sound(mus_stage3test, 0, false)
+		game_music(mus_stage3)
 		
 		time(30);
 	},
