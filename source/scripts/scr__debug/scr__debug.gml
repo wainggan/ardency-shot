@@ -1,4 +1,3 @@
-
 #macro DEBUG true
 #macro Debug:DEBUG true
 #macro Release:DEBUG false
@@ -17,28 +16,30 @@ enum Log {
 function Logger(_filename) constructor {
 	filename = _filename;
 	// 0 = log, 1 = warning, 2 = error, 3 = off
-	priority = 0
-	file = file_text_open_append(filename)
+	priority = 0;
+	file = file_text_open_append(filename);
 	
-	log = function(_input, _priority = 0) {
+	static log = function (_input, _priority = 0) {
 		if priority <= _priority || _priority == -1 {
+			var _string = (_priority != -1 ? (_priority == Log.None ? "Log - " : (_priority == Log.Warning ? "Warning - " : "Error - ")) : "") + _input;
+			show_debug_message(_string);
 			//var file = file_text_open_append(filename)
-			file_text_write_string(file, (_priority != -1 ? (_priority == Log.None ? "Log - " : (_priority == Log.Warning ? "Warning - " : "Error - ")) : "") + _input)
-			file_text_writeln(file)
+			file_text_write_string(file, _string);
+			file_text_writeln(file);
 			//file_text_close(file)
 		}
-	}
+	};
 	
-	newline = function(){
-		var file = file_text_open_append(filename)
-		file_text_writeln(file)
-		file_text_close(file)
-	}
+	static newline = function () {
+		show_debug_message("");
+		//var file = file_text_open_append(filename);
+		file_text_writeln(file);
+		//file_text_close(file);
+	};
 	
-	priority_set = function(_pr){
-		priority = _pr
-	}
-	
+	static priority_set = function (_pr) {
+		priority = _pr;
+	};
 }
 
 ///@func log(str, num = 0)
@@ -58,7 +59,7 @@ log("Logger initialized")
 
 #macro print show_debug_message
 
-if DEBUG exception_unhandled_handler(function(ex){
+if !DEBUG exception_unhandled_handler(function(ex){
 	log_newline()
 	log("-------------", -1)
 	log(string(ex.message), Log.Error)
