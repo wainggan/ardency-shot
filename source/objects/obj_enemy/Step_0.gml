@@ -75,13 +75,17 @@ if hp <= 0 && shakeFix == undefined { // todo: complete rewrite
 			repeat 20
 				text_splash_random(x, y, round(scoreGive/20), 96, 20, 20)
 			
-			if !bossFlag {
-				var inst = instance_create_layer(x, y, layer, obj_bulletdestroyer)
-				inst.targetSize = deathRadius
-				inst.sizeSpeed = 32;
-				inst.bulletBonus = true;
-				inst.destroy = true;
-				inst.destroyAll = false;
+			if !bossFlag && deathRadius > 0 {
+				with instance_create_layer(x, y, layer, obj_bulletdestroyer) {
+					// obj_bulletdestroyer is removed if currentSize is equal to targetSize
+					// so, kill after one frame
+					targetSize = other.deathRadius;
+					currentSize = other.deathRadius;
+					sizeSpeed = 32;
+					bulletBonus = true;
+					destroy = true;
+					destroyAll = false;
+				}
 			}
 		
 			instance_create_depth(x, y, depth + 100, obj_effect_hitpop).sprite_index = sprite_index;
