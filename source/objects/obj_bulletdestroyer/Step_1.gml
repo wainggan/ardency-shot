@@ -1,4 +1,3 @@
-
 // what the fuck
 if destroyAll && destroy && !fix {
 	print("what the fuck??")
@@ -9,14 +8,12 @@ if destroyAll && destroy && !fix {
 }
 
 currentSize = min(currentSize + sizeSpeed * global.delta_multi, targetSize);
-if (currentSize >= targetSize) {
-	if destroyAll && destroy instance_destroy(obj_bullet);
-	instance_destroy()
-}
-var list = ds_list_create()
-collision_circle_list(x, y, currentSize, obj_bullet, 0, 1, list, 0)
-for (var i = 0; i < ds_list_size(list); i++) {
-	var b = list[| i]
+
+ds_list_clear(listcache);
+var _len = collision_circle_list(x, y, currentSize, obj_bullet, 0, 1, listcache, 0)
+
+for (var i = 0; i < _len; i++) {
+	var b = listcache[| i]
 	//var d = point_direction(x, y, b.x, b.y)
 	if hasTouched[$ b] == undefined {
 		if bulletBonus 
@@ -38,23 +35,18 @@ for (var i = 0; i < ds_list_size(list); i++) {
 		hasTouched[$ b] = 69;
 	}
 	if destroy {
-		
 		if b.object_index != obj_laser {
-			
 			particle_burst(b.x, b.y, ps_bulletfocuspop)
 			instance_destroy(b)
-			
-			
 		} else if !b.destroyFlag && point_distance(x, y, b.x, b.y) > currentSize + 16 {
 			b.endTime = 8;
 			b.life = 8
 			b.destroyFlag = true;
 		}
-		
-		
 	}
-	
-
 }
-ds_list_destroy(list)
 
+if (currentSize >= targetSize) {
+	if destroyAll && destroy instance_destroy(obj_bullet);
+	instance_destroy()
+}
