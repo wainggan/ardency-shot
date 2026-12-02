@@ -31,8 +31,8 @@
   ],
   "name":"rm_stage4",
   "parent":{
-    "name":"rooms",
-    "path":"folders/rooms.yy",
+    "name":"stages",
+    "path":"folders/stages.yy",
   },
   "parentRoom":{
     "name":"rm_stageparent",

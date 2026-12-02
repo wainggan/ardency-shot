@@ -227,8 +227,8 @@
   ],
   "name":"rm_stage1",
   "parent":{
-    "name":"rooms",
-    "path":"folders/rooms.yy",
+    "name":"stages",
+    "path":"folders/stages.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

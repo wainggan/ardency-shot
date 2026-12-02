@@ -33,8 +33,8 @@
   ],
   "name":"rm_stagetest",
   "parent":{
-    "name":"rooms",
-    "path":"folders/rooms.yy",
+    "name":"stages",
+    "path":"folders/stages.yy",
   },
   "parentRoom":{
     "name":"rm_stageparent",
