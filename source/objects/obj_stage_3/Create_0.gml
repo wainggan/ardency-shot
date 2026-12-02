@@ -101,6 +101,10 @@ addSection(function () {
 	enemy("big0", WIDTH / 2 + 200, 80);
 });
 
-addPause(beat_to_frame(16));
+addPause(beat_to_frame(24));
+
+addSection(function () {
+	spawnTitle();
+});
 
 addPause(, true);

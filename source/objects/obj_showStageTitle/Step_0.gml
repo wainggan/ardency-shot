@@ -1,4 +1,4 @@
-if wait {
+if wait > 0 {
 	time -= global.delta_multi;
 	if time <= 0 {
 		fade -= global.delta_multi;

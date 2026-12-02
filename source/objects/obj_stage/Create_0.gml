@@ -46,6 +46,10 @@ spawnUpgrade = function(_t = undefined){
 		type = _a[t2];
 }
 
+spawnTitle = function () {
+	instance_create_layer(256, 224, "GUI", obj_showStageTitle);
+};
+
 time = function(_time = 0, _done = false, _buffer = 0){
 	timeLeft = _time;
 	waitUntilDone = _done
