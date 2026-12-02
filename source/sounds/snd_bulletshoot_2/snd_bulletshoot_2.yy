@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.428571,
+  "duration":0.42857143,
   "exportDir":"",
   "name":"snd_bulletshoot_2",
   "parent":{

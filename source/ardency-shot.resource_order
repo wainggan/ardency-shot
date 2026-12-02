@@ -7,10 +7,10 @@
     {"name":"objects","order":1,"path":"folders/objects.yy",},
     {"name":"other","order":5,"path":"folders/objects/bullet/other.yy",},
     {"name":"parent","order":4,"path":"folders/objects/bullet/parent.yy",},
-    {"name":"stages","order":7,"path":"folders/stages.yy",},
     {"name":"rooms","order":2,"path":"folders/rooms.yy",},
     {"name":"scripts","order":3,"path":"folders/scripts.yy",},
     {"name":"sounds","order":4,"path":"folders/sounds.yy",},
+    {"name":"stages","order":7,"path":"folders/stages.yy",},
   ],
   "ResourceOrderSettings":[
     {"name":"ft_bigdamage","order":7,"path":"fonts/ft_bigdamage/ft_bigdamage.yy",},
