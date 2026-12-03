@@ -1,13 +1,12 @@
-if wait > 0 {
-	time -= global.delta_multi;
-	if time <= 0 {
-		fade -= global.delta_multi;
-		if fade <= 0 {
-			fade = 0;
-			wait -= global.delta_multi;
-		}
+if anim_wait > 0 {
+	anim_fade = approach(anim_fade, 1, 0.04 * global.delta_multi);
+	if anim_fade >= 1 {
+		anim_wait -= global.delta_multi;
 	}
-} else {
-	fade += global.delta_multi;
-	if fade > fadeTime instance_destroy()
+}
+else {
+	anim_fade = approach(anim_fade, 0, 0.04 * global.delta_multi);
+	if anim_fade <= 0 {
+		instance_destroy();
+	}
 }

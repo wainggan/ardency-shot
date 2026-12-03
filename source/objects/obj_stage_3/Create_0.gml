@@ -96,6 +96,14 @@ addEnemy("basic0", function (_point) {
 
 addPause(beat_to_frame(2));
 
+addSection(function(){
+	game_background( , 3);
+	
+	spawnTitle();
+});
+addPause(10000);
+
+
 addSection(function () {
 	game_background(, 3);
 	

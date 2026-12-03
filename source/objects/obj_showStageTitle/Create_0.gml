@@ -1,5 +1,5 @@
 depth = 101 // below Render
 
-fade = 32;
-fadeTime = 32;
-wait = 120;
+anim_fade = 0;
+anim_wait = 120;
+
