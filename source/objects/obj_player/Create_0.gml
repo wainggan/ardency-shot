@@ -124,6 +124,8 @@ hook_focus_contactList = [];
 
 debug_invincible = false
 
+cachelist = ds_list_create();
+
 
 #region input
 horzMovementPriority = [];

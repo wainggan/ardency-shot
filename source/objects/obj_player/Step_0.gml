@@ -20,12 +20,10 @@ state.run()
 
 mask_index = spr_player_hitbox
 
-var _collectables = ds_list_create();
-instance_place_list(x, y, obj_collectable, _collectables, false);
-
-for (var i = 0; i < ds_list_size(_collectables); i++) {
-	
-	with _collectables[| i] {
+ds_list_clear(cachelist);
+var _len = instance_place_list(x, y, obj_collectable, cachelist, false);
+for (var i = 0; i < _len; i++) {
+	with cachelist[| i] {
 		global.score += scoreGive;
 		if scoreGive > 0 {
 			var _dir = random_range(0, 360)
@@ -41,11 +39,7 @@ for (var i = 0; i < ds_list_size(_collectables); i++) {
 			sound.play(snd_collectitem)
 		instance_destroy();
 	}
-	
 }
-
-ds_list_destroy(_collectables)
-
 
 shakeAmount -= global.delta_multiNP * shakeDamp
 
