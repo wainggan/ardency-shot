@@ -12,7 +12,7 @@ addEnemy("big0", function () {
 	var _y = y;
 	y = -64;
 	
-	setHp(40);
+	setHp(60);
 	setInvincible(true);
 	setPoints(100, 4);
 	
@@ -85,11 +85,55 @@ addEnemy("big0", function () {
 	]);
 });
 
-addEnemy("basic0", function (_point) {
+addEnemy("basic0", function () {
 	sprite_index = spr_enemy_fire;
 	
-	setHp(12);
-	setPoints(100, _point);
+	setHp(20);
+	setPoints(1000, 2);
+	setBomb();
+	
+	var _y = y;
+	y = -50;
+	
+	movement_start(x, _y, 1 / 20);
+	
+	command_timer(60 * 4, function () {
+		movement_start(irandom_range(-32, WIDTH + 32), HEIGHT + 64, 1 / 300, "smoothStart", function () {
+			instance_destroy();
+		});
+	})
+	
+	command_set([
+		30,
+		function () {
+			bullet_group_start(x, y);
+				bullet_preset_poly(x, y, 4, 3, 2, 0, function (_x, _y, _dir) {
+					with bullet_shoot(_x, _y) {
+						bullet_set_look(, spr_bullet_small, cb_pink);
+					}
+				});
+			lastGroup = bullet_group_end();
+			
+			with lastGroup {
+				growVel = 0.35;
+				growAccel = 0.016;
+				
+				rotate(irandom_range(0, 359));
+				
+				step = function () {
+					scale(1 + growVel);
+					growVel = max(0, growVel - growAccel);
+				};
+				
+				command_timer(20, function () {
+					for (var i = 0; i < array_length(bullets); i++) {
+						bullets[i].dir = point_direction(bullets[i].x, bullets[i].y, obj_player.x, obj_player.y) + random_range(-2, 2);
+						bullets[i].spd = 3;
+					}
+				});
+			}
+		},
+	]);
 });
 
 // sequence
@@ -111,10 +155,18 @@ addSection(function () {
 	enemy("big0", WIDTH / 2 + 200, 80);
 });
 
-addPause(beat_to_frame(24));
+addPause(beat_to_frame(24 - 2));
 
 addSection(function () {
 	spawnTitle();
+	
+	enemy_delay("basic0", WIDTH / 2, 120, beat_to_time(2));
+});
+
+addPause(beat_to_frame(8));
+
+addSection(function () {
+	enemy_delay("basic0", WIDTH / 2, 120, beat_to_time(2));
 });
 
 addPause(, true);

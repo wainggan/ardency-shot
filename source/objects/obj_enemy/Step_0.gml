@@ -114,6 +114,18 @@ if hp <= 0 && shakeFix == undefined { // todo: complete rewrite
 					y_vel = -2;
 				}
 			}
+			
+			if bombGive != 0 {
+				var _inst = instance_create_layer(x, y, "Instances", obj_collectable);
+				
+				with _inst {
+					sprite_index = spr_collectable_bomb;
+					bombGive = true;
+					scoreGive = 1000;
+					x_vel = 0;
+					y_vel = -1;
+				}
+			}
 	
 			var shockwave = render.shockwave_create(x, y)
 			shockwave.mode = 1

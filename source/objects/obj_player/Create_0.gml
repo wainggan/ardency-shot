@@ -337,16 +337,18 @@ func_handleFocus = function() {
 	
 }
 
-func_handleCollectable = function(_inst){
-	
-	if _inst.s_charge {
-		hook_radius_collectLimit -= 1
-		if hook_radius_collectLimit >= 0 {
-			hook_focus_charge += 0.06
-		}
+func_handleCollectable = function (_inst) {
+	if _inst.bombGive {
+		hook_charge = 1;
 	}
 	
-}
+	if _inst.s_charge {
+		hook_radius_collectLimit -= 1;
+		if hook_radius_collectLimit >= 0 {
+			hook_focus_charge += 0.06;
+		}
+	}
+};
 
 #region states
 

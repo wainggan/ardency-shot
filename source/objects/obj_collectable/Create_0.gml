@@ -12,6 +12,7 @@ dir_accel = 4
 dir_accel_accel = 0.05
 
 scoreGive = 10;
+bombGive = false;
 func = undefined;
 
 latch = false;

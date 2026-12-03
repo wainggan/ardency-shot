@@ -12,6 +12,7 @@ hp = 2;
 maxhp = hp
 scoreGive = 1000;
 pointGive = 1;
+bombGive = 0;
 
 setHp = function(_hp) {
 	hp = _hp;
@@ -21,6 +22,10 @@ setHp = function(_hp) {
 setPoints = function(_direct, _item) {
 	scoreGive = _direct;
 	pointGive = _item;
+};
+
+setBomb = function(_value = true) {
+	bombGive = _value ? 1 : 0;
 };
 
 sprite_boss = false;
