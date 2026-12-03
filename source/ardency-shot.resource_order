@@ -164,6 +164,7 @@
     {"name":"spr_bullet_star","order":14,"path":"sprites/spr_bullet_star/spr_bullet_star.yy",},
     {"name":"spr_car","order":8,"path":"sprites/spr_car/spr_car.yy",},
     {"name":"spr_circle","order":1,"path":"sprites/spr_circle/spr_circle.yy",},
+    {"name":"spr_collectable_bomb","order":7,"path":"sprites/spr_collectable_bomb/spr_collectable_bomb.yy",},
     {"name":"spr_collectable_graze","order":1,"path":"sprites/spr_collectable_graze/spr_collectable_graze.yy",},
     {"name":"spr_collectable_point_old","order":5,"path":"sprites/spr_collectable_point_old/spr_collectable_point_old.yy",},
     {"name":"spr_collectable_point","order":2,"path":"sprites/spr_collectable_point/spr_collectable_point.yy",},
