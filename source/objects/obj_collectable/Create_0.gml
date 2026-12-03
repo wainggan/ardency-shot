@@ -1,6 +1,8 @@
 x_vel = 0;
 y_vel = 0;
 
+damp = 0.02;
+
 accel = 0.05
 accel_accel = 0.06
 

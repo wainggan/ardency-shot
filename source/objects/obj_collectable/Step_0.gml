@@ -52,13 +52,14 @@ if latch && latchTimer <= 0 {
 	}
 	
 } else {
-	x_vel = approach(x_vel, 0, 0.02 * global.delta_multi)
+	x_vel = approach(x_vel, 0, damp * global.delta_multi);
 	y_vel = min(y_vel + 0.04 * global.delta_multi, 3);
 	image_angle = 0;
 	
-	dir = 270
-	accel = point_distance(0, 0, x_vel, y_vel)
+	dir = 270;
+	accel = point_distance(0, 0, x_vel, y_vel);
 }
+
 x += x_vel * global.delta_multi;
 y += y_vel * global.delta_multi;
 
@@ -67,6 +68,7 @@ if sprite_index = spr_collectable_bulletbonus {
 } else {
 	image_alpha = clamp(1 - (96 - _dist) / 96, 0, 1) * 0.5 + 0.5
 }
+
 if y > HEIGHT + 64 {
 	instance_destroy()
 }
