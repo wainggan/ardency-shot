@@ -219,6 +219,7 @@
     {"name":"spr_title_ardency","order":1,"path":"sprites/spr_title_ardency/spr_title_ardency.yy",},
     {"name":"spr_title_background","order":2,"path":"sprites/spr_title_background/spr_title_background.yy",},
     {"name":"spr_warning","order":2,"path":"sprites/spr_warning/spr_warning.yy",},
+    {"name":"spr_widepixel","order":16,"path":"sprites/spr_widepixel/spr_widepixel.yy",},
     {"name":"ts_tiles","order":1,"path":"tilesets/ts_tiles/ts_tiles.yy",},
   ],
 }

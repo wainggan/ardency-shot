@@ -299,6 +299,7 @@
     {"id":{"name":"spr_title_background","path":"sprites/spr_title_background/spr_title_background.yy",},},
     {"id":{"name":"spr_title_shot","path":"sprites/spr_title_shot/spr_title_shot.yy",},},
     {"id":{"name":"spr_warning","path":"sprites/spr_warning/spr_warning.yy",},},
+    {"id":{"name":"spr_widepixel","path":"sprites/spr_widepixel/spr_widepixel.yy",},},
     {"id":{"name":"ts_stage1","path":"tilesets/ts_stage1/ts_stage1.yy",},},
     {"id":{"name":"ts_tiles","path":"tilesets/ts_tiles/ts_tiles.yy",},},
   ],
