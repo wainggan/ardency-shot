@@ -20,8 +20,8 @@ setHp = function(_hp) {
 
 setPoints = function(_direct, _item) {
 	scoreGive = _direct;
-	pointGive = _item
-}
+	pointGive = _item;
+};
 
 sprite_boss = false;
 setSprite = function(_sprite, _special = false) {

@@ -567,6 +567,8 @@ addPause(beat_to_frame(8 * 4 - 1))
 addSection(function(){
 	game_background( , 4);
 	
+	spawnTitle();
+	
 	enemy_delay("big1", WIDTH / 2, 100, 60);
 })
 addPause(beat_to_frame(4 * 4))

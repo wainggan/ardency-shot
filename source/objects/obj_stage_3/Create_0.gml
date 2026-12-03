@@ -14,6 +14,7 @@ addEnemy("big0", function () {
 	
 	setHp(40);
 	setInvincible(true);
+	setPoints(100, 4);
 	
 	movement_start(x, _y, 1 / 40, , function () {
 		setInvincible(false);
@@ -84,6 +85,13 @@ addEnemy("big0", function () {
 	]);
 });
 
+addEnemy("basic0", function (_point) {
+	sprite_index = spr_enemy_fire;
+	
+	setHp(12);
+	setPoints(100, _point);
+});
+
 // sequence
 
 addPause(beat_to_frame(2));
@@ -95,6 +103,8 @@ addSection(function () {
 });
 
 addPause(beat_to_frame(8));
+
+addPause(, true);
 
 addSection(function () {
 	enemy("big0", WIDTH / 2 - 200, 80);

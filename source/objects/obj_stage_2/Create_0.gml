@@ -872,7 +872,12 @@ addSection(function(){
 	
 	enemy("big1", WIDTH / 2, 80);
 })
-addPause(beat_to_frame(8 * 4 - 2))
+addPause(beat_to_frame(8 * 4 - 4))
+
+addSection(function(){
+	spawnTitle();
+});
+addPause(beat_to_frame(2))
 
 addSection(function(){
 	enemy("basic1", WIDTH/4, 90)
