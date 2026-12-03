@@ -31,6 +31,7 @@ grazeRadius = 38;
 grazeCombo = 0;
 tGrazeComboTimer = 60 * 10;
 grazeComboTimer = 0;
+grazeCollectableSlow = 0;
 
 grazeComboQueue = 0;
 grazeComboQueueTimer = 0;
@@ -334,8 +335,7 @@ func_handleFocus = function() {
 			}
 		}
 	}
-	
-}
+};
 
 func_handleCollectable = function (_inst) {
 	if _inst.bombGive {
@@ -395,23 +395,28 @@ step : function(){
 
 	x = clamp(x, 4, WIDTH-4);
 	y = clamp(y, 4, HEIGHT-4);
-		
-	with obj_collectable {
-		if		other.y < _.collectPoint || 
-				sprite_index == spr_collectable_bulletbonus
-			latch = true;
-	}
 	
 	hook_focus_charge = min(hook_focus_charge, hook_focus_limit)
+	grazeCollectableSlow = approach(grazeCollectableSlow, 0, 1 / 40);
 	
 	if DEBUG if keyboard_check_pressed(ord("Y")) {
 		hook_focus_charge = 4;
 	}
+	
+	with obj_collectable {
+		if other.y < _.collectPoint || 
+			sprite_index == spr_collectable_bulletbonus
+		{
+			latch = true;
+		}
+	}
 
 	#region Bullet Collision
-	var _grazedBulletsList = ds_list_create()
-	collision_circle_list(x, y, grazeRadius - 0, obj_bullet, 0, 1, _grazedBulletsList, true);
-	if ds_list_size(_grazedBulletsList) > 0 {
+	
+	ds_list_clear(cachelist);
+	var _cachelist_len = collision_circle_list(x, y, grazeRadius - 0, obj_bullet, 0, 1, cachelist, true);
+	
+	if ds_list_size(cachelist) > 0 {
 		var _inst = instance_place(x, y, obj_bullet)
 		if iFrames <= 0 && !hook_ing && _inst != noone && _inst.fade == 0 {
 			if lifeCharge < 1 {
@@ -478,8 +483,8 @@ step : function(){
 			}
 		} else {
 			var _grazeTotal = 0;
-			for (var i = 0; i < ds_list_size(_grazedBulletsList); i++) {
-				var _b = _grazedBulletsList[| i]
+			for (var i = 0; i < ds_list_size(cachelist); i++) {
+				var _b = cachelist[| i]
 				if grazeBulletList[$ _b] == undefined {
 					grazeBulletList[$ _b] = _b.object_index == obj_bullet ? grazeBulletListClearTime : grazeBulletListClearTimeLaser ;
 					_b.pop = 1;
@@ -550,6 +555,8 @@ step : function(){
 				}
 			}
 			if _grazeTotal {
+				grazeCollectableSlow = 1;
+				
 				repeat 1 + hook_focus_active * 1 {
 					var _x = random_range(-2, 2);
 					var _y = random_range(-3, 2);
@@ -572,9 +579,9 @@ step : function(){
 		}
 			
 	}
-	ds_list_destroy(_grazedBulletsList)
+	
 	#endregion
-		
+	
 	grazeComboQueueTimer -= global.delta_multi
 	if grazeComboQueue != 0 && grazeComboQueueTimer <= 0{
 		grazeComboQueueTimer = tGrazeComboQueueTimer
@@ -618,35 +625,35 @@ step : function(){
 		
 		if _testTarget == noone {
 			// check if valid enemy above player exists
-			var _enemyList = ds_list_create()
-			collision_rectangle_list(x-24, y-64, x+24, y - HEIGHT, obj_enemy, false, true, _enemyList, true);
-			if ds_list_size(_enemyList) {
-				var _highest = HEIGHT
-				var _highest_id = noone
-				for (var i = 0; i < ds_list_size(_enemyList); i++) {
-					if _enemyList[| i].y < _highest {
-						_highest = _enemyList[| i].y
-						_highest_id = i
+			ds_list_clear(cachelist);
+			_cachelist_len = collision_rectangle_list(x - 24, y - 64, x + 24, y - HEIGHT, obj_enemy, false, true, cachelist, true);
+			
+			if _cachelist_len {
+				var _highest = HEIGHT;
+				var _highest_id = noone;
+				for (var i = 0; i < _cachelist_len; i++) {
+					if cachelist[| i].y < _highest {
+						_highest = cachelist[| i].y;
+						_highest_id = i;
 					}
 				}
-				_testTarget = _enemyList[| _highest_id];
+				_testTarget = cachelist[| _highest_id];
 			}
+			
 			if _testTarget == noone {
-				collision_rectangle_list(x-48, y-64, x+48, y - HEIGHT, obj_enemy, false, true, _enemyList, true);
-				if ds_list_size(_enemyList) {
-					var _highest = HEIGHT
-					var _highest_id = noone
-					for (var i = 0; i < ds_list_size(_enemyList); i++) {
-						if _enemyList[| i].y < _highest {
-							_highest = _enemyList[| i].y
-							_highest_id = i
+				collision_rectangle_list(x - 48, y - 64, x + 48, y - HEIGHT, obj_enemy, false, true, cachelist, true);
+				if _cachelist_len {
+					var _highest = HEIGHT;
+					var _highest_id = noone;
+					for (var i = 0; i < _cachelist_len; i++) {
+						if cachelist[| i].y < _highest {
+							_highest = cachelist[| i].y;
+							_highest_id = i;
 						}
 					}
-					_testTarget = _enemyList[| _highest_id];
+					_testTarget = cachelist[| _highest_id];
 				}
 			}
-		
-			ds_list_destroy(_enemyList);
 		}
 		
 		
