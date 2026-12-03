@@ -6,9 +6,36 @@ var _end_y = _start_y - 60;
 var _length = point_distance(_start_x, _start_y, _end_x, _end_y);
 var _dir = point_direction(_start_x, _start_y, _end_x, _end_y);
 
+var _anim_length = _length * tween(Tween.Smooth, anim_fade);
+
+var _switch_u_x;
+var _switch_u_y;
+var _switch_u_dir;
+var _switch_d_x;
+var _switch_d_y;
+var _switch_d_dir;
+if anim_wait > 0 {
+	_switch_u_x = _end_x;
+	_switch_u_y = _end_y;
+	_switch_u_dir = _dir + 180;
+	
+	_switch_d_x = _start_x;
+	_switch_d_y = _start_y;
+	_switch_d_dir = _dir;
+}
+else {
+	_switch_u_x = _start_x;
+	_switch_u_y = _start_y;
+	_switch_u_dir = _dir;
+	
+	_switch_d_x = _end_x;
+	_switch_d_y = _end_y;
+	_switch_d_dir = _dir + 180;
+}
+
 draw_sprite_ext(spr_widepixel, 0, _start_x, _start_y - 20, _length, (40 + 10 + 10 + 4) / 2  * tween(Tween.Back, max(anim_fade - 0.5, 0) * 2), _dir, c_white, 1);
-draw_sprite_ext(spr_widepixel, 0, _start_x, _start_y, _length * tween(Tween.Smooth, anim_fade), 10/2, _dir, c_black, 1);
-draw_sprite_ext(spr_widepixel, 0, _end_x, _end_y - 40, _length * tween(Tween.Smooth, anim_fade), 10/2, _dir + 180, c_black, 1);
+draw_sprite_ext(spr_widepixel, 0, _switch_d_x, _switch_d_y, _anim_length, 10/2, _switch_d_dir, c_black, 1);
+draw_sprite_ext(spr_widepixel, 0, _switch_u_x, _switch_u_y - 40, _anim_length, 10/2, _switch_u_dir, c_black, 1);
 
 draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
