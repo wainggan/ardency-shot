@@ -43,7 +43,7 @@ draw_set_valign(fa_middle);
 draw_set_font(ft_splash);
 draw_set_colour(c_black);
 
-var _text_str = "STAGE 1";
+var _text_str = text;
 var _text_height = (40 - 5 - 5) / string_height(_text_str);
 var _text_length = string_width(_text_str) * _text_height + 20;
 var _text_offset = global.time % _text_length;

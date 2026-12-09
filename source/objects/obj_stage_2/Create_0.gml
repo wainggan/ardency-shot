@@ -875,7 +875,7 @@ addSection(function(){
 addPause(beat_to_frame(8 * 4 - 4))
 
 addSection(function(){
-	spawnTitle();
+	spawnTitle("STAGE 2");
 });
 addPause(beat_to_frame(2))
 
