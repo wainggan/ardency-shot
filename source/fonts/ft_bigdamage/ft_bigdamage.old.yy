@@ -138,6 +138,6 @@
     "name":"Default",
     "path":"texturegroups/Default",
   },
-  "TTFName":"/home/parchii/project/ardency-shot/source/fonts/ft_bigdamage/Gamer.ttf",
+  "TTFName":null,
   "usesSDF":false,
 }
