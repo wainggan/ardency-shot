@@ -140,6 +140,11 @@ function command_update() {
 		var _fuckme = commandList
 		for (var i = 0; i < array_length(commandList); i++) {
 			var _curr = commandList[i];
+			
+			if _curr == undefined {
+				continue;
+			}
+			
 			var cL = _curr.list;
 			commandIndex = _curr.index;
 			commandTimer = _curr.timer;
@@ -198,8 +203,12 @@ function command_update() {
 			_curr.beat = commandBeat;
 			
 			// uhhhhh bizarre edge case i cant explain
-			if i < array_length(commandList) && _curr == commandList[i] && _curr.index >= array_length(_curr.list)
-				array_delete(commandList, i--, 1);
+			if i < array_length(commandList) && _curr == commandList[i] && _curr.index >= array_length(_curr.list) {
+				// safer to set to undefined.
+				// no, I don't know why we check for i < array_length, but I'm too scared to change it.
+				delete commandList[i];
+				// array_delete(commandList, i--, 1);
+			}
 		}
 	}
 	if commandFrame != undefined commandFrame();
