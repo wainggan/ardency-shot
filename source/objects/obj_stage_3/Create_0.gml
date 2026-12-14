@@ -94,7 +94,7 @@ addEnemy("basic0", function () {
 	sprite_index = spr_enemy_fire;
 	
 	setHp(20);
-	setInvincible();
+	setInvincible(true);
 	setPoints(1000, 2);
 	setBomb();
 	
@@ -117,7 +117,7 @@ addEnemy("basic0", function () {
 			bullet_group_start(x, y);
 				bullet_preset_poly(x, y, 4, 3, 2, 0, function (_x, _y, _dir) {
 					with bullet_shoot(_x, _y) {
-						bullet_set_look(, spr_bullet_small, cb_pink);
+						bullet_set_look(, spr_bullet_normal, cb_pink);
 					}
 				});
 			lastGroup = bullet_group_end();
@@ -142,6 +142,10 @@ addEnemy("basic0", function () {
 					}
 				});
 			}
+		},
+		50,
+		function () {
+			commandIndex -= 2;
 		},
 	]);
 });
@@ -174,6 +178,53 @@ addEnemy("tutorial", function (_dir) {
 			
 			commandIndex -= 1;
 		},
+	]);
+});
+
+addEnemy("big1", function () {
+	sprite_index = spr_enemy_fire;
+	
+	setHp(45);
+	
+	var _x = x;
+	var _y = y;
+	
+	x += -directionToMove * WIDTH;
+	
+	b_offset = random(10);
+	
+	movement_start(_x, _y, 1 / 120);
+	
+	command_set([
+		120,
+		function () {
+			movement_start(x, y - HEIGHT / 2, 1 / (60 * 8), "linear");
+		},
+		60 * 8 + 60 * 2,
+		function () {
+			movement_start(x + directionToMove * WIDTH, y - 16, 1/120, , function(){
+				instance_destroy();
+			});
+		}
+	]);
+	
+	command_add([
+		120,
+		2,
+		function () {
+			var _wave = wave(-1, 1, 6, b_offset);
+			
+			with bullet_shoot_dir2(x, y, 2, 0.02, 1, _wave * 360, 12) {
+				bullet_set_look(, spr_bullet_small, cb_red);
+			}
+			
+			sound.play(snd_bulletshoot_3, 1);
+			
+			// less dense bullets around the ends of the sine wave, so there aren't too many walls
+			command_get(1)[1] = abs(_wave) > 0.75 ? 3 : 2;
+			
+			commandIndex -= 1;
+		}
 	]);
 });
 
@@ -216,14 +267,14 @@ addSection(function () {
 addPause(beat_to_frame(24));
 
 addSection(function () {
-	enemy_delay("basic0", WIDTH / 2, 240, beat_to_frame(0));
+	for (var i = 0; i < 4; i++) {
+		enemy_delay("big1", 40, HEIGHT - 140 + i * 15, beat_to_frame(4 * (i * 2)));
+		enemy_delay("big1", WIDTH - 40, HEIGHT - 140 + i * 15, beat_to_frame(4 * (i * 2 + 1)));
+	}
 	
-	enemy_delay("tutorial", WIDTH / 2 - 190, 120, beat_to_frame(2), [1]);
-	enemy_delay("tutorial", WIDTH / 2 + 190, 120, beat_to_frame(2), [-1]);
-	
-	enemy_delay("tutorial", WIDTH / 2, 100, beat_to_frame(4), [0]);
+	enemy_delay("basic0", WIDTH / 2, 240, beat_to_frame(16));
 });
 
-addPause(beat_to_frame(24));
+addPause(beat_to_frame(32));
 
 addPause(, true);
