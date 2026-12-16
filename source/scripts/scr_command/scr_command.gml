@@ -37,6 +37,9 @@ function command_add(_array) {
 function command_get(_index = 0) {
 	return commandList[_index].list;
 }
+function command_get_set_index(_index = 0, _value) {
+	commandList[_index].index = _value;
+}
 function command_edit(_index = 0, _set = []) {
 	commandList[_index].list = _set;
 }
@@ -141,7 +144,7 @@ function command_update() {
 		for (var i = 0; i < array_length(commandList); i++) {
 			var _curr = commandList[i];
 			
-			if _curr == undefined {
+			if _curr.index >= array_length(_curr.list) {
 				continue;
 			}
 			
@@ -201,14 +204,6 @@ function command_update() {
 			_curr.index = commandIndex;
 			_curr.timer = commandTimer;
 			_curr.beat = commandBeat;
-			
-			// uhhhhh bizarre edge case i cant explain
-			if i < array_length(commandList) && _curr == commandList[i] && _curr.index >= array_length(_curr.list) {
-				// safer to set to undefined.
-				// no, I don't know why we check for i < array_length, but I'm too scared to change it.
-				delete commandList[i];
-				// array_delete(commandList, i--, 1);
-			}
 		}
 	}
 	if commandFrame != undefined commandFrame();
