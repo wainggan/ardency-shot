@@ -131,9 +131,15 @@ screenShakeY = 0;
 scoreAnim = 0
 
 refreshApplicationSurf = function(){
-	surface_set_target(application_surf)
-	draw_surface(application_surface, 0, 0)
-	surface_reset_target()
+	surface_set_target(application_surf);
+	if os_type == os_windows {
+		// windows export flips texture samplers on the y axis for some reason
+		draw_surface_ext(application_surface, 0, HEIGHT, 1, -1, 0, c_white, 1);
+	}
+	else {
+		draw_surface_ext(application_surface, 0, 0, 1, 1, 0, c_white, 1);
+	}
+	surface_reset_target();
 }
 
 blendmodeSet = function(_mode){
