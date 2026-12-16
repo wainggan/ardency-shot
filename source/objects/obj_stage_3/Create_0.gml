@@ -7,7 +7,7 @@ game_music(mus_stage3);
 // enemies
 
 addEnemy("big0", function (_extrahp = false, _smallbullet = false) {
-	sprite_index = spr_enemy_crystal;
+	setSprite(spr_enemy_crystal);
 	
 	var _y = y;
 	y = -64;
@@ -91,7 +91,7 @@ addEnemy("big0", function (_extrahp = false, _smallbullet = false) {
 });
 
 addEnemy("basic0", function () {
-	sprite_index = spr_enemy_fire;
+	setSprite(spr_enemy_fire);
 	
 	setHp(20);
 	setInvincible(true);
@@ -151,7 +151,7 @@ addEnemy("basic0", function () {
 });
 
 addEnemy("tutorial", function (_dir) {
-	sprite_index = spr_enemy_flower_blue;
+	setSprite(spr_enemy_flower_blue);
 	
 	setHp(100);
 	setPoints(10000, 10);
@@ -182,7 +182,7 @@ addEnemy("tutorial", function (_dir) {
 });
 
 addEnemy("big1", function () {
-	sprite_index = spr_enemy_fire;
+	setSprite(spr_enemy_fire);
 	
 	setHp(45);
 	
@@ -230,10 +230,22 @@ addEnemy("big1", function () {
 
 // sequence
 
+b_mix_start = #448899;
+b_mix_end = #994477;
+
+addSection(function () {
+	game_background(, 6, 12);
+	render.look_set_water(b_mix_start, #333344, true);
+	render.look_set_overlay(0.02, #2211ff, true);
+	render.look_set_atmosphere(0.08, [ #ff22ff, c_orange], true);
+	// render.look_set_water_mix(c_white, , true);
+});
+
 addPause(beat_to_frame(2));
 
 addSection(function () {
-	game_background(, 3);
+	game_background(, 3, 0.01);
+	render.look_set_overlay(0.1, #2211ff);
 	
 	enemy("big0", WIDTH / 2, 100);
 });
@@ -243,6 +255,8 @@ addPause(beat_to_frame(8));
 addPause(, true);
 
 addSection(function () {
+	render.look_set_water(merge_colour(b_mix_start, b_mix_end, 0.333));
+	
 	enemy("big0", WIDTH / 2 - 200, 80);
 	enemy("big0", WIDTH / 2 + 200, 80);
 });
@@ -250,12 +264,16 @@ addSection(function () {
 addPause(beat_to_frame(24 - 2));
 
 addSection(function () {
+	game_background([1, 2]);
+	
 	spawnTitle("STAGE 3");
 });
 
 addPause(beat_to_frame(8));
 
 addSection(function () {
+	render.look_set_water(merge_colour(b_mix_start, b_mix_end, 0.666));
+	
 	enemy_delay("basic0", WIDTH / 2, 240, beat_to_frame(0));
 	
 	enemy_delay("tutorial", WIDTH / 2 - 190, 120, beat_to_frame(2), [1]);
@@ -267,6 +285,10 @@ addSection(function () {
 addPause(beat_to_frame(24));
 
 addSection(function () {
+	game_background(, 2);
+	
+	render.look_set_water(b_mix_end, #443333);
+	
 	for (var i = 0; i < 4; i++) {
 		enemy_delay("big1", 40, HEIGHT - 140 + i * 15, beat_to_frame(4 * (i * 2)));
 		enemy_delay("big1", WIDTH - 40, HEIGHT - 140 + i * 15, beat_to_frame(4 * (i * 2 + 1)));
