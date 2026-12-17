@@ -6,13 +6,13 @@ game_music(mus_stage3);
 
 // enemies
 
-addEnemy("big0", function (_extrahp = false, _smallbullet = false) {
+addEnemy("big0", function (_lesshp = false, _smallbullet = false) {
 	setSprite(spr_enemy_crystal);
 	
 	var _y = y;
 	y = -64;
 	
-	setHp(_extrahp ? 100 : 60);
+	setHp(_lesshp ? 50 : 60);
 	setInvincible(true);
 	setPoints(100, 4);
 	
@@ -387,11 +387,11 @@ addSection(function () {
 	// render.look_set_water_mix(c_white, , true);
 });
 
-addSection(function () {
-	enemy("miniboss0", 0, 0);
-});
+//addSection(function () {
+//	enemy("miniboss0", 0, 0);
+//});
 
-addPause(, true);
+//addPause(, true);
 
 addPause(beat_to_frame(2));
 
@@ -449,6 +449,19 @@ addSection(function () {
 	enemy_delay("basic0", WIDTH / 2, 240, beat_to_frame(16));
 });
 
-addPause(beat_to_frame(32));
+addPause(beat_to_frame(64));
+
+addSection(function () {
+	for (var i = 0; i < 6; i++) {
+		enemy_delay("big0", WIDTH / 2 + sin(i * 0.2) * 160, irandom_range(70, 100), beat_to_frame(i * 9), [true, true])
+	}
+	
+	for (var i = 1; i < 2; i++) {
+		enemy_delay("big1", 60, HEIGHT - 100, beat_to_frame(16 * (i * 2)));
+		enemy_delay("big1", WIDTH - 60, HEIGHT - 100, beat_to_frame(16 * (i * 2 + 1)));
+	}
+});
+
+addPause(beat_to_frame(64));
 
 addPause(, true);

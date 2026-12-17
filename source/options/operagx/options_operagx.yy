@@ -7,6 +7,10 @@
       "option_operagx_mod_game_name":"skylightsgame",
       "option_operagx_scale":"1",
     },
+    "Release":{
+      "option_operagx_game_name":"Pain",
+      "option_operagx_mod_game_name":"skylightsgame",
+    },
   },
   "name":"operagx",
   "option_operagx_display_cursor":true,
