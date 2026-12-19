@@ -51,7 +51,7 @@ addEnemy("big0", function (_lesshp = false, _smallbullet = false) {
 			var _dir = b_dir + b_index * 4;
 			
 			if b_index == 0 {
-				with bullet_shoot_dir(x, y, 2, _dir) {
+				with bullet_shoot_dir(x, y, 1.6, _dir) {
 					bullet_set_look(, other.b_smallbullet ? spr_bullet_large : spr_bullet_huge, cb_pink);
 				}
 				
@@ -202,10 +202,10 @@ addEnemy("big1", function () {
 		},
 		60 * 8 + 60 * 2,
 		function () {
-			movement_start(x + directionToMove * WIDTH, y - 16, 1/120, , function(){
+			movement_start(x + directionToMove * WIDTH, y - 16, 1 / 120, , function () {
 				instance_destroy();
 			});
-		}
+		},
 	]);
 	
 	command_add([
@@ -225,6 +225,129 @@ addEnemy("big1", function () {
 			
 			commandIndex -= 1;
 		}
+	]);
+});
+
+addEnemy("basic1", function () {
+	setSprite(spr_enemy_thing);
+	
+	setHp(50);
+	
+	command_set([
+		120,
+		function () {
+			movement_start(x, y - HEIGHT / 2, 1 / (60 * 8), "linear");
+		},
+		60 * 8 + 60 * 2,
+		function () {
+			movement_start(x + (WIDTH + 64) * choose(-1, 1), y - 16, 1 / 120, , function () {
+				instance_destroy();
+			});
+		},
+	]);
+	
+	command_add([
+		40,
+		function () {
+			with bullet_laser(x, y, point_direction(x, y, obj_player.x, obj_player.y), 10, 60) {
+				bullet_laser_set_look(, , cb_pink);
+			}
+		},
+		20,
+		function () {
+			bullet_preset_ring(x, y, 20, 16, irandom_range(0, 359), function (_x, _y, _dir) {
+				with bullet_shoot_dir2(_x, _y, 2, 0.02, 3, _dir, 10) {
+					bullet_set_look(, spr_bullet_arrow, cb_teal);
+					
+					bullet_set_dir_target(, 0.5, -90);
+					
+					bullet_set_command();
+					command_timer(40, function () {
+						repeat 2 {
+							with bullet_shoot_dir2(x + random_range(-2, 2), y + random_range(-2, 2), 5, 0.1, 2, point_direction(x, y, obj_player.x, obj_player.y) + random_range(-30, 30)) {
+								bullet_set_look(, spr_bullet_point, cb_black);
+							}
+						}
+						instance_destroy();
+					});
+				}
+			});
+			sound.play(snd_bulletshoot, 1);
+		},
+		40,
+		function () {
+			sound.play(snd_bulletshoot_2, 3);
+		},
+	]);
+});
+
+addEnemy("basic2", function () {
+	setSprite(spr_enemy_flower);
+	
+	setHp(20);
+	
+	var _side = choose(-1, 1);
+	x = WIDTH / 2 + (WIDTH / 2 + 60) * _side;
+	
+	movement_start(WIDTH / 2 + (WIDTH / 2 + 60) * -_side, y + 100, 1 / 60 / 3, , function () {
+		instance_destroy();
+	});
+	
+	b_dir = 0;
+	
+	command_set([
+		40,
+		1,
+		function () {
+			repeat 2 {
+				with bullet_shoot_dir2(x, y, 0.5, 0.01, 1, b_dir + random_range(-1, 1), 20) {
+					bullet_set_look(, spr_bullet_smaller, cb_black);
+				}
+				b_dir += 3.4;
+			}
+			
+			sound.play(snd_bulletshoot_3, 1);
+			
+			commandIndex -= 1;
+		},
+	]);
+});
+
+addEnemy("big2", function () {
+	setSprite(spr_enemy_cat);
+	
+	setHp(200);
+	
+	b_side = 1;
+	
+	command_set([
+		30,
+		function () {
+			bullet_group_start(x, y);
+			
+			bullet_preset_ring(x, y, 9, 48, irandom_range(0, 359), function (_x, _y, _dir) {
+				with bullet_laser(_x, _y, _dir, 120, 40) {
+					bullet_laser_set_look(, , cb_white);
+				}
+			});
+			
+			with bullet_group_end() {
+				dir = -90;
+				spd = 2;
+				b_side = other.b_side;
+				step = function () {
+					rotate(0.2 * global.delta_multi * b_side);
+				};
+			}
+			
+			b_side *= -1;
+			
+			sound.play(snd_bulletshoot_2, 4);
+		},
+		160,
+		function () {
+			commandIndex = 1;
+		},
 	]);
 });
 
@@ -318,6 +441,8 @@ pattern_add("stage3-miniboss-0", function () {
 				_x += _len;
 			}
 			
+			sound.play(snd_bulletshoot_3, 1);
+			
 			commandIndex -= 1;
 		},
 	]);
@@ -330,6 +455,8 @@ pattern_add("stage3-miniboss-0", function () {
 				bullet_set_look(, spr_bullet_arrow, cb_blue);
 			}
 			b_side *= -1;
+			
+			sound.play(snd_bulletshoot, 2);
 			
 			commandIndex -= 1;
 		},
@@ -344,6 +471,8 @@ pattern_add("stage3-miniboss-0", function () {
 					bullet_set_look(, spr_bullet_arrow, cb_blue);
 				}
 			});
+			
+			sound.play(snd_bulletshoot, 2);
 			
 			commandIndex -= 1;
 		},
@@ -463,5 +592,29 @@ addSection(function () {
 });
 
 addPause(beat_to_frame(64));
+
+addSection(function () {
+	enemy_delay("basic1", WIDTH / 2, 140, beat_to_frame(2));
+	
+	enemy_delay("basic1", WIDTH / 2, 140, beat_to_frame(14));
+	enemy_delay("basic2", 0, 40, beat_to_frame(16));
+	
+	enemy_delay("basic2", 0, 80, beat_to_frame(24));
+	
+	enemy_delay("basic1", WIDTH / 2 - 80, 100, beat_to_frame(32));
+	enemy_delay("basic1", WIDTH / 2 + 80, 100, beat_to_frame(32));
+	
+	enemy_delay("basic2", 0, 90, beat_to_frame(34));
+	
+	enemy_delay("big2", WIDTH / 2, 100, beat_to_frame(38));
+	enemy_delay("big1", 70, HEIGHT - 120, beat_to_frame(35));
+	enemy_delay("big1", WIDTH - 70, HEIGHT - 120, beat_to_frame(35));
+});
+
+addPause(beat_to_frame(64));
+
+addSection(function () {
+	enemy("miniboss0", WIDTH / 2, 100);
+});
 
 addPause(, true);
