@@ -19,6 +19,10 @@ function bullet_set_look(_inst = self, _sprite = _inst.sprite_index, _glow = _in
 	_inst.glow = _glow
 }
 
+function bullet_laser_set_look(_inst = self, _sprite = _inst.sprite_index, _glow = _inst.glow) {
+	_inst.glow = _glow
+}
+
 function bullet_set_dborder(_inst = self, _padding) {
 	_inst.deathBorder = _padding;
 }
