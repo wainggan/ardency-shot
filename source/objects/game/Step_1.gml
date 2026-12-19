@@ -1,7 +1,17 @@
 
 global.slowdownTime -= global.delta_multi;
 
-targetFrame = approach(targetFrame, global.slowdownTime > 0 ? 40 : 60, 2)
+var _slowdown = 60;
+
+if global.slowdownTime > 0 {
+	_slowdown = 40;
+}
+
+if keyboard_check(ord("4")) {
+	_slowdown = 30;
+}
+
+targetFrame = approach(targetFrame, _slowdown, 2);
 
 global.delta_target = 1 / targetFrame
 
