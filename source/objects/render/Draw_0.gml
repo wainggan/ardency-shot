@@ -46,8 +46,18 @@ surface_set_target(bullet_surf)
 			if object_index == obj_bullet
 				draw_sprite_ext(sprite_index, 1, round(x), round(y), image_xscale + fade/fadeTime + pop * 0.2, image_yscale + fade/fadeTime + pop * 0.2, image_angle, _glow, image_alpha-fade/fadeTime);
 			else {
-				draw_sprite_ext(spr_laser_head, 1, round(x), round(y), 1, image_yscale + pop * 0.2, image_angle, _glow, image_alpha);
-				draw_sprite_ext(spr_laser, 1, round(x + lengthdir_x(30, image_angle)), round(y + lengthdir_y(30, image_angle)), image_xscale, image_yscale + pop * 0.2, image_angle, _glow, image_alpha);
+				var _laser_yscale = image_yscale + pop * 0.2;
+				draw_sprite_ext(
+					spr_laser_head,
+					1,
+					round(x - lengthdir_x(16, image_angle - 90) * (_laser_yscale * 0.5 + 0.5)),
+					round(y - lengthdir_y(16, image_angle - 90) * (_laser_yscale * 0.5 + 0.5)),
+					image_xscale,
+					_laser_yscale,
+					image_angle,
+					_glow,
+					image_alpha
+				);
 			}
 		}
 	gpu_set_blendmode(bm_normal)

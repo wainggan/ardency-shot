@@ -8,7 +8,7 @@ var _lastY = y;
 
 canShoot = instance_number(obj_textbox) == 0 && instance_number(obj_roomtransition) == 0;
 
-if keyboard_check_pressed(ord("1"))
+if keyboard_check_pressed(ord("3"))
 	debug_invincible = !debug_invincible
 
 if debug_invincible
@@ -60,7 +60,7 @@ for (var i = 0; i < min(array_length(_grazeArray), 200); i++) {
 	}
 }
 
-if DEBUG if keyboard_check_pressed(ord("T")) bullet_laser(x, y + 64, 90, 20, 60)
+if DEBUG if keyboard_check_pressed(ord("T")) bullet_laser(x, y + 64, irandom_range(90 - 30, 90 + 30), 20, 60)
 
 if !game_pause() dir_graphic = (x - _lastX) / global.delta_multi;
 
