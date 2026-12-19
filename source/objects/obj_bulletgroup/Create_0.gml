@@ -48,6 +48,10 @@ rotate = function(_amount) {
 		var _ly = b.y;
 		b.x = x + lengthdir_x(_dist, _dir + _amount);
 		b.y = y + lengthdir_y(_dist, _dir + _amount);
+		b.dir += _amount;
+		if b.object_index == obj_laser {
+			b.angle += _amount;
+		}
 		b.autoX += b.x - _lx;
 		b.autoY += b.y - _ly;
 	}
