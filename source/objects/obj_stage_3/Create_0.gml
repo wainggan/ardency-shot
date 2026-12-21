@@ -509,7 +509,7 @@ addEnemy("miniboss0", function () {
 });
 
 addEnemy("rain", function (_dir, _spd) {
-	setHp(40);
+	setHp(26);
 	setPoints(500, 2);
 	
 	setSprite(spr_enemy_flower_blue);
@@ -522,8 +522,8 @@ addEnemy("rain", function (_dir, _spd) {
 		3,
 		function(){
 			with bullet_shoot_dir(x, y, 1, random_range(180, 360)) {
-				y_vel = -2
-				bullet_set_vel_target_y(, 0.02, 3);
+				y_vel = -1
+				bullet_set_vel_target_y(, 0.01, 2);
 				
 				bullet_set_look(, spr_bullet_point, choose(cb_teal, cb_pink));
 			}
@@ -660,10 +660,13 @@ addSection(function () {
 addPause(beat_to_frame(4));
 
 addSection(function () {
-	for (var i = 1; i < 11; i++) {
-		var _c = i % 2 == 0 ? 1 : -1
-		enemy_delay("rain", WIDTH / 2 + ((WIDTH / 2) + 128) * _c, irandom_range(-8, 160), i * 120, [-_c, 1]);
+	for (var i = 1; i < 18; i++) {
+		var _c = i % 2 == 0 ? 1 : (i % 3 == 0 ? 1 : -1);
+		enemy_delay("rain", WIDTH / 2 + ((WIDTH / 2) + 128) * _c, irandom_range(-8, 160), power(i * 8, 0.6) * 60, [-_c, 1]);
 	}
+	
+	enemy_delay("basic0", WIDTH / 2 - 70, 240, beat_to_frame(20));
+	enemy_delay("basic0", WIDTH / 2 - 60, 250, beat_to_frame(40));
 });
 
 addPause(beat_to_frame(64 - 8) - 1);
