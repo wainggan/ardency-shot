@@ -466,8 +466,8 @@ pattern_add("stage3-miniboss-0", function () {
 	command_add([
 		1,
 		function () {
-			b_rot = bullet_preset_golden2(x, y, 32, 3, 0, b_rot, , function (_x, _y, _dir) {
-				with bullet_shoot_dir3(_x, _y, 0.1, 0.5, 7, 0.1, 2, _dir) {
+			b_rot = bullet_preset_golden2(x, y, 64, 3, 0, b_rot, , function (_x, _y, _dir) {
+				with bullet_shoot_dir3(_x, _y, 0.1, 0.5, 8, 0.1, 2, _dir + 180) {
 					bullet_set_look(, spr_bullet_arrow, cb_blue);
 				}
 			});
@@ -497,9 +497,39 @@ addEnemy("miniboss0", function () {
 	setPatterns([
 		new Pattern("stage3-miniboss-0"),
 	]);
+	
+	b_meta = false;
 		
 	setPhases([
-		new AttackPhase(beat_to_time(8 * 8), [0]),
+		new AttackPhase(beat_to_time(8 * 4), [0]),
+		new AttackPhase(beat_to_time(8 * 4), [0], function () {
+			b_meta = true;
+		}),
+	]);
+});
+
+addEnemy("rain", function (_dir, _spd) {
+	setHp(40);
+	setPoints(500, 2);
+	
+	setSprite(spr_enemy_flower_blue);
+	
+	movement_start(WIDTH / 2 + (WIDTH / 2 + 64) * _dir, y, 1 / abs(x - (WIDTH / 2 + (WIDTH / 2 + 64) * _dir)) * _spd, "linear", function () {
+		instance_destroy();
+	});
+	
+	command_set([
+		3,
+		function(){
+			with bullet_shoot_dir(x, y, 1, random_range(180, 360)) {
+				y_vel = -2
+				bullet_set_vel_target_y(, 0.02, 3);
+				
+				bullet_set_look(, spr_bullet_point, choose(cb_teal, cb_pink));
+			}
+			
+			commandIndex -= 1;
+		}
 	]);
 });
 
@@ -586,7 +616,7 @@ addSection(function () {
 	}
 	
 	for (var i = 1; i < 2; i++) {
-		enemy_delay("big1", 60, HEIGHT - 100, beat_to_frame(16 * (i * 2)));
+		enemy_delay("big1", 60, HEIGHT - 100, beat_to_frame(16 * (i * 2) - 1));
 		enemy_delay("big1", WIDTH - 60, HEIGHT - 100, beat_to_frame(16 * (i * 2 + 1)));
 	}
 });
@@ -599,22 +629,44 @@ addSection(function () {
 	enemy_delay("basic1", WIDTH / 2, 140, beat_to_frame(14));
 	enemy_delay("basic2", 0, 40, beat_to_frame(16));
 	
-	enemy_delay("basic2", 0, 80, beat_to_frame(24));
+	enemy_delay("basic2", 0, 80, beat_to_frame(20));
 	
-	enemy_delay("basic1", WIDTH / 2 - 80, 100, beat_to_frame(32));
-	enemy_delay("basic1", WIDTH / 2 + 80, 100, beat_to_frame(32));
+	enemy_delay("basic1", WIDTH / 2 - 80, 100, beat_to_frame(26));
+	enemy_delay("basic1", WIDTH / 2 + 80, 100, beat_to_frame(26));
 	
-	enemy_delay("basic2", 0, 90, beat_to_frame(34));
+	enemy_delay("basic2", 0, 90, beat_to_frame(30));
 	
-	enemy_delay("big2", WIDTH / 2, 100, beat_to_frame(38));
-	enemy_delay("big1", 70, HEIGHT - 120, beat_to_frame(35));
-	enemy_delay("big1", WIDTH - 70, HEIGHT - 120, beat_to_frame(35));
+	enemy_delay("big2", WIDTH / 2, 100, beat_to_frame(44));
+	enemy_delay("big1", 70, HEIGHT - 120, beat_to_frame(31));
+	enemy_delay("big1", WIDTH - 70, HEIGHT - 120, beat_to_frame(31));
 });
 
 addPause(beat_to_frame(64));
+
+addPause(, true);
 
 addSection(function () {
 	enemy("miniboss0", WIDTH / 2, 100);
 });
 
 addPause(, true);
+
+addPause(beat_to_frame(4));
+
+addSection(function () {
+	spawnUpgrade();
+});
+
+addPause(beat_to_frame(4));
+
+addSection(function () {
+	for (var i = 1; i < 11; i++) {
+		var _c = i % 2 == 0 ? 1 : -1
+		enemy_delay("rain", WIDTH / 2 + ((WIDTH / 2) + 128) * _c, irandom_range(-8, 160), i * 120, [-_c, 1]);
+	}
+});
+
+addPause(beat_to_frame(64 - 8) - 1);
+
+addPause(, true);
+
