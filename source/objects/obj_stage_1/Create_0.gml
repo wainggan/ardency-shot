@@ -597,6 +597,8 @@ addSection(function(){
 })
 addPause(beat_to_frame(8 * 4));
 
+addPause(, true);
+
 addSection(function(){
 	game_background([3, 4], 4);
 		
@@ -645,9 +647,9 @@ addSection(function(){
 })
 addPause(beat_to_frame(16 * 4 - 3 * 4));
 
+addPause(, true);
+
 addPause(beat_to_frame(4 * 2));
-
-
 
 addSection(function(){
 	game_background(, 1);
