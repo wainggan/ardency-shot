@@ -55,14 +55,14 @@ addEnemy("big0", function (_lesshp = false, _smallbullet = false) {
 					bullet_set_look(, other.b_smallbullet ? spr_bullet_large : spr_bullet_huge, cb_pink);
 				}
 				
-				sound.play(snd_bulletshoot_2, 2);
+				sound.play(snd_bulletshoot_2);
 			}
 			else if b_i % 2 == 0 {
 				with bullet_shoot_dir2(x, y, 2, 0.1, 8, _dir) {
 					bullet_set_look(, spr_bullet_pill, cb_black);
 				}
 				
-				sound.play(snd_bulletshoot, 1);
+				sound.play(snd_bulletshoot);
 			}
 			else {
 				bullet_preset_plate(x, y, 2, 6, 8, 8, _dir, function (_x, _y, _dir) {
@@ -71,7 +71,7 @@ addEnemy("big0", function (_lesshp = false, _smallbullet = false) {
 					}
 				});
 				
-				sound.play(snd_bulletshoot, 1);
+				sound.play(snd_bulletshoot);
 			}
 			
 			b_i += 1;
@@ -122,7 +122,7 @@ addEnemy("basic0", function () {
 				});
 			lastGroup = bullet_group_end();
 			
-			sound.play(snd_bulletshoot_2, 2);
+			sound.play(snd_bulletshoot_2);
 			
 			with lastGroup {
 				growVel = 0.35;
@@ -174,7 +174,7 @@ addEnemy("tutorial", function (_dir) {
 				}
 			});
 			
-			sound.play(snd_bulletshoot_3, 1);
+			sound.play(snd_bulletshoot_3);
 			
 			commandIndex -= 1;
 		},
@@ -218,7 +218,7 @@ addEnemy("big1", function () {
 				bullet_set_look(, spr_bullet_small, cb_red);
 			}
 			
-			sound.play(snd_bulletshoot_3, 1);
+			sound.play(snd_bulletshoot_3);
 			
 			// less dense bullets around the ends of the sine wave, so there aren't too many walls
 			command_get(1)[1] = abs(_wave) > 0.8 ? 3 : 2;
@@ -272,11 +272,11 @@ addEnemy("basic1", function () {
 					});
 				}
 			});
-			sound.play(snd_bulletshoot, 1);
+			sound.play(snd_bulletshoot);
 		},
 		40,
 		function () {
-			sound.play(snd_bulletshoot_2, 3);
+			sound.play(snd_bulletshoot_2);
 		},
 	]);
 });
@@ -306,7 +306,7 @@ addEnemy("basic2", function () {
 				b_dir += 3.4;
 			}
 			
-			sound.play(snd_bulletshoot_3, 1);
+			sound.play(snd_bulletshoot_3);
 			
 			commandIndex -= 1;
 		},
@@ -342,7 +342,7 @@ addEnemy("big2", function () {
 			
 			b_side *= -1;
 			
-			sound.play(snd_bulletshoot_2, 4);
+			sound.play(snd_bulletshoot_2);
 		},
 		160,
 		function () {
@@ -359,18 +359,18 @@ pattern_add("stage3-miniboss-0", function () {
 	b_moveside = 1;
 	
 	command_set([
-		80,
-		40,
+		b_meta ? 60 : 80,
+		b_meta ? 30 : 40,
 		function () {
 			movement_start(WIDTH / 2 + b_moveside * 140 + irandom_range(-60, 60), irandom_range(100, 110), 1 / 40);
 			b_moveside *= -1;
-			b_funnel = 140;
+			b_funnel = b_meta ? 120 : 150;
 		},
 		40,
 		function () {
 			command_get_set_index(3, 0);
 		},
-		40,
+		b_meta ? 30 : 40,
 		10,
 		function () {
 			with bullet_shoot_dir2(x + b_funnel, -30, 6, 0.2, 4, 270) {
@@ -383,7 +383,7 @@ pattern_add("stage3-miniboss-0", function () {
 			
 			b_funnel = approach(b_funnel, 40, 12);
 			if b_funnel <= 40 {
-				b_timer = 20;
+				b_timer = b_meta ? 14 : 20;
 				command_get_set_index(1, 0);
 				command_get_set_index(2, 0);
 				command_get_set_index(3, 100);
@@ -441,7 +441,7 @@ pattern_add("stage3-miniboss-0", function () {
 				_x += _len;
 			}
 			
-			sound.play(snd_bulletshoot_3, 1);
+			sound.play(snd_bulletshoot_3);
 			
 			commandIndex -= 1;
 		},
@@ -449,14 +449,14 @@ pattern_add("stage3-miniboss-0", function () {
 	command_get_set_index(1, 100);
 	
 	command_add([
-		12,
+		b_meta ? 11 : 13,
 		function () {
 			with bullet_shoot_dir(x + b_side * 10 + irandom_range(-2, 2), y, 3, 270, 20) {
 				bullet_set_look(, spr_bullet_arrow, cb_blue);
 			}
 			b_side *= -1;
 			
-			sound.play(snd_bulletshoot, 2);
+			sound.play(snd_bulletshoot);
 			
 			commandIndex -= 1;
 		},
@@ -466,13 +466,13 @@ pattern_add("stage3-miniboss-0", function () {
 	command_add([
 		1,
 		function () {
-			b_rot = bullet_preset_golden2(x, y, 64, 3, 0, b_rot, , function (_x, _y, _dir) {
-				with bullet_shoot_dir3(_x, _y, 0.1, 0.5, 8, 0.1, 2, _dir + 180) {
+			b_rot = bullet_preset_golden2(x, y, b_meta ? 72 : 64, b_meta ? 4 : 3, 0, b_rot, , function (_x, _y, _dir) {
+				with bullet_shoot_dir3(_x, _y, 0.1, 0.5, 8, 0.1, 1.9, _dir + 180) {
 					bullet_set_look(, spr_bullet_arrow, cb_blue);
 				}
 			});
 			
-			sound.play(snd_bulletshoot, 2);
+			sound.play(snd_bulletshoot);
 			
 			commandIndex -= 1;
 		},
@@ -533,7 +533,151 @@ addEnemy("rain", function (_dir, _spd) {
 	]);
 });
 
+pattern_add("stage3-boss-0", function () {
+	command_set([
+		new CommandBeat(8),
+		function () {
+			var _dir = point_direction(x, y, obj_player.x, obj_player.y)
+			for (var i = 2; i < 6; i++) {
+				with bullet_shoot_dir(x, y, 0.5 + i * 0.6, _dir) {
+					bullet_set_look(, spr_bullet_heart, cb_black);
+				}
+			}
+			
+			sound.play(snd_bulletshoot);
+			
+			commandIndex -= 1;
+		},
+	]);
+	
+	command_add([
+		20,
+		new CommandBeat(16),
+		function () {
+			bullet_preset_ring(x, y, 12, 0, point_direction(x, y, obj_player.x, obj_player.y) + (360 / 12 / 2), function (_x, _y, _dir, _i) {
+				with bullet_laser(_x, _y, _dir, 20, 40) {
+					bullet_laser_set_look(, , cb_green);
+				}
+			});
+				
+			sound.play(snd_bulletshoot_2);
+				
+			commandIndex -= 1;
+		},
+	]);
+		
+	command_add([
+		20,
+		4,
+		function () {
+			bullet_preset_ring(x, y, 3, 0, wave(-480, 480, 10), function (_x, _y, _dir, _i) {
+				with bullet_shoot_dir2(_x, _y, 10, 0.3, 2, _dir) {
+					bullet_set_look(, spr_bullet_normal, cb_indigo);
+				}
+			});
+				
+			sound.play(snd_bulletshoot_3);
+				
+			commandIndex -= 1;
+		},
+	]);
+				
+	command_add([
+		120,
+		90,
+		function () {
+			movement_start(approach(x, obj_player.x + irandom_range(-16, 16), 32), 96 + irandom_range(-8, 64), 1 / 60);
+			command_repeat(5);
+		},
+		240,
+		nextPattern,
+	]);
+});
+
+pattern_add("stage3-boss-2", function () {
+	b_ldir = 1;
+	
+	command_set([
+		24,
+		function(){
+			bullet_preset_plate(irandom_range(0, WIDTH), 32, 7, 20, 16, 2, random_range(270 - 10, 270 + 10), function (_x, _y, _dir) {
+				bullet_preset_line2(_x, _y, _dir, 12, 6, function (_x, _y, _dir) {
+					with bullet_shoot_dir3(_x, _y, 1, 0.8, 8, 0.8, 2, _dir) {
+						bullet_set_look(, spr_bullet_small, cb_indigo);
+					};
+				})
+			});
+
+			commandIndex -= 1;
+		}
+	]);
+	
+	command_add([
+		20,
+		new CommandBeat(8 * 4),
+		function () {
+			bullet_preset_ring(x, y, 24, 0, irandom_range(0,360), function(_x, _y, _dir, _i){
+				with bullet_laser(_x, _y, _dir, 80, 48) {
+					bullet_laser_set_look(, , cb_green);
+					angle_vel = 0.06 * other.b_ldir;
+				}
+			});
+			
+			b_ldir = -b_ldir;
+			
+			commandIndex -= 1;
+		},
+	]);
+	
+	command_add([
+		120,
+		new CommandBeat(8 * 3),
+		function () {
+			movement_start(approach(x, clamp(obj_player.x + irandom_range(-16, 16), WIDTH/2 - 64, WIDTH/2 + 64), 32), 96 + irandom_range(-8, 64), 1 / 60);
+			command_repeat(4);
+		},
+		new CommandBeat(8 * 3 * 4),
+		nextPattern,
+	]);
+});
+
+addEnemy("boss", function () {
+	setBoss();
+	
+	setSprite(spr_boss_red, true);
+	setInvincible(true);
+	
+	x = WIDTH + 40;
+	y = 200;
+		
+	movement_start(WIDTH / 2, 100, 1 / 180, , function () {
+		textbox_scene_create([
+			["a", [spr_portraittest, 0, -1]],
+			["b", [spr_car, 0, 1]],
+			["c", [spr_portraittest, 0, -1]],
+			["e", [spr_car, 0, 1]],
+			["what", [spr_portraittest, 0, -1], function () {
+				game_music(mus_boss3);
+				setInvincible(false);
+				startPhase();
+			}],
+		]);
+	});
+	
+	setPatterns([
+		new Pattern("stage3-boss-0"),
+		new Pattern("stage3-boss-2"),
+	]);
+		
+	setPhases([
+		new AttackPhase(beat_to_time(16 * 4), [1]),
+		new AttackPhase(beat_to_time(16 * 4), [0]),
+	]);
+});
+
 // sequence
+
+// stageIndex = 10
 
 b_mix_start = #448899;
 b_mix_end = #994477;
@@ -546,11 +690,11 @@ addSection(function () {
 	// render.look_set_water_mix(c_white, , true);
 });
 
-//addSection(function () {
-//	enemy("miniboss0", 0, 0);
-//});
+addSection(function () {
+	enemy("boss", 0, 0);
+});
 
-//addPause(, true);
+addPause(, true);
 
 addPause(beat_to_frame(2));
 
